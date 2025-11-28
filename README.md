@@ -45,4 +45,18 @@ To make it easier on everybody, it's best if we use a PR to diff what work was c
 
 ## Running Tests
 
-Write instructions for how a user executes the automated tests you created.
+### Unit tests
+
+From the project root:
+
+python -m unittest tests/test_paint_api.py
+
+### end-to-end test
+
+First start the application:
+
+python paint_calculator/run.py
+
+then, in a second terminal window:
+
+python end2end_tests/test_flow_paint.py

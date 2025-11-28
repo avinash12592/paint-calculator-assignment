@@ -24,20 +24,24 @@ def calculate():
 
 def calculate_feet(formatted_data):
     """
-    Calculate the number of feet required to paint the surface area of a single room
-    :param formatted_data: dict of L/W/H information
-    :return: integer for the number of feet required by performing `((Length * 2) + (Width * 2)) * Height`
+    Calculate the number of fet required to paint the surface area of a single room
+    Formula: ((Length * 2) + (Width * 2)) * Height
     """
-    return int(formatted_data['length']) * int(formatted_data['width']) * int(formatted_data['height'])
+    
+    length = int(formatted_data["length"])
+    width = int(formatted_data["width"])
+    height = int(formatted_data["height"])
+
+    return ((length * 2) + (width * 2)) * height
 
 
 def calculate_gallons_required(formatted_data):
     """
-    Number of feet to paint divided by the amount of feet the paint will cover, rounded up
-    :param formatted_data: An integer for the number of feet required to paint
-    :return: feet / paint coverage, rounded up
+    Number of feet to paint divided by the amount of feet the paint will cover, rounded up.
+    Assumes 400 sqft coverage per gallon.
     """
-    return math.floor(formatted_data['ft'] / 350)
+    ft = int(formatted_data["ft"])
+    return math.ceil(ft / 400)
 
 
 def sanitize_input(input):
